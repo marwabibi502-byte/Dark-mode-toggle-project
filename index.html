@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width, initial-scale=1.0">
+    <title>CSS only Dark mode toggle</title>
+    <style>
+
+     :root {
+    --bg: #f4f4f9;
+    --text: #1a1a2e;
+    --card-bg: #ffffff;
+    --accent: #6c5ce7;
+    --border: #e0e0e0;
+  }
+ 
+  /* When the checkbox is checked, flip variables to dark theme */
+  #theme-toggle:checked ~ .page {
+    --bg: #0f0f1a;
+    --text: #f4f4f9;
+    --card-bg: #1c1c2e;
+    --accent: #a29bfe;
+    --border: #2e2e42;
+  }
+ 
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+ 
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+ 
+  /* Hide the actual checkbox */
+  #theme-toggle {
+    display: none;
+  }
+ 
+  .page {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.4s ease, color 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+  }
+ 
+  .navbar {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+  }
+ 
+  .logo {
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--accent);
+  }
+ 
+  /* The toggle switch label */
+  .switch-label {
+    width: 60px;
+    height: 30px;
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: 30px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    transition: background 0.3s ease;
+  }
+ 
+  .switch-label::before {
+    content: "🌞";
+    width: 22px;
+    height: 22px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    transform: translateX(0);
+    transition: transform 0.35s ease, background 0.3s ease;
+  }
+ 
+  #theme-toggle:checked ~ .page .switch-label::before {
+    content: "🌙";
+    transform: translateX(28px);
+  }
+ 
+  .hero {
+    text-align: center;
+    max-width: 700px;
+    margin-bottom: 60px;
+  }
+ 
+  .hero h1 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+  }
+ 
+  .hero span {
+    color: var(--accent);
+  }
+ 
+  .hero p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    line-height: 1.6;
+  }
+ 
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 900px;
+    width: 100%;
+  }
+ 
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: background 0.4s ease, border 0.4s ease, transform 0.3s ease;
+  }
+ 
+  .card:hover {
+    transform: translateY(-6px);
+  }
+ 
+  .card h3 {
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+ 
+  .card p {
+    font-size: 0.95rem;
+    opacity: 0.75;
+    line-height: 1.5;
+  }
+ 
+  footer {
+    margin-top: 60px;
+    opacity: 0.6;
+    font-size: 0.9rem;
+  }   
+    </style>
+</head>
+<body>
+    <input type="checkbox" id="theme-toggle">
+  <div class="page">
+ 
+    <div class="navbar">
+      <div class="logo">Lumen</div>
+      <label for="theme-toggle" class="switch-label" aria-label="Toggle dark mode"></label>
+    </div>
+ 
+    <div class="hero">
+      <h1>Pure CSS <span>Dark Mode</span> Magic</h1>
+      <p>No JavaScript. No frameworks. Just a hidden checkbox, the <code>:checked</code>
+      selector, and CSS variables doing all the heavy lifting.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Zero JS</h3>
+        <p>The entire theme switch is powered by a checkbox and CSS sibling selectors.</p>
+      </div>
+      <div class="card">
+        <h3>CSS Variables</h3>
+        <p>Colors are defined once as custom properties and swapped instantly on toggle.</p>
+      </div>
+      <div class="card">
+        <h3>Smooth Transitions</h3>
+        <p>Background, text, and border colors fade smoothly between themes.</p>
+      </div>
+    </div>
+ 
+    <footer>Toggle the switch above to see it in action ✨</footer>
+  </div>  
+</body>
+</html>
